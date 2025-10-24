@@ -1,0 +1,20 @@
+services:
+  load-balance-api:
+    restart: always
+    container_name: load-balance-api-app-${TAG}
+    image: load-balance-api:${TAG}
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        JAVA_VERSION: ${TAG}
+    environment:
+      - TAG
+    ports:
+      - "8081:8080"
+    networks:
+      - app-net
+
+networks:
+  app-net:
+    driver: bridge

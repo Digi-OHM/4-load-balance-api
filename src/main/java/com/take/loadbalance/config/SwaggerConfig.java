@@ -24,17 +24,25 @@ public class SwaggerConfig {
     @Value("${spring.profiles.active}")
     private String profile;
 
-    @Value("${swagger.server.url1}")
-    private String swaggerServerUrl1;
+    @Value("${external.ip.service-0}")
+    private String service0Url;
 
-    @Value("${swagger.server.url2}")
-    private String swaggerServerUrl2;
+    @Value("${external.ip.service-1}")
+    private String service1Url;
+
+    @Value("${external.ip.service-2}")
+    private String service2Url;
+
+    @Value("${external.ip.service-3}")
+    private String service3Url;
 
     @Bean
     public OpenAPI customOpenAPI() {
         String securitySchemeName = "bearerAuth";
-        Server server1 = new Server().url(swaggerServerUrl1);
-        Server server2 = new Server().url(swaggerServerUrl2);
+        Server server0 = new Server().url(service0Url);
+        Server server1 = new Server().url(service1Url);
+        Server server2 = new Server().url(service2Url);
+        Server server3 = new Server().url(service3Url);
         return new OpenAPI()
                 .info(
                         new io.swagger.v3.oas.models.info.Info()
@@ -44,7 +52,7 @@ public class SwaggerConfig {
                                 .contact(new io.swagger.v3.oas.models.info.Contact().name("load-balance-api").url(getUrl()))
                                 .license(new io.swagger.v3.oas.models.info.License().name("Apache 2.0").url("https://www.apache.org/licenses/LICENSE-2.0.html"))
                 )
-                .servers(List.of(server1, server2))
+                .servers(List.of(server0, server1, server2, server3))
                 .addSecurityItem(new SecurityRequirement().addList(securitySchemeName))
                 .components(new Components().addSecuritySchemes(securitySchemeName,
                         new SecurityScheme()

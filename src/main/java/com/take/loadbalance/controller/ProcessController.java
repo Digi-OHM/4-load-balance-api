@@ -4,15 +4,20 @@ import java.net.InetAddress;
 import java.time.Instant;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
+@RequestMapping("/api")  // Base path /api
 public class ProcessController {
 
-    @GetMapping("/api/process")
+    private final AtomicInteger callCount = new AtomicInteger(0);
+
+    @GetMapping("/process")
     public ResponseEntity<String> process() {
         String hostname;
         try {
@@ -26,8 +31,15 @@ public class ProcessController {
                                 .atZone(ZoneId.systemDefault())
                                 .format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
 
-        System.out.println("👉 Request received on " + hostname + " at " + timeStr);
+        int currentCount = callCount.incrementAndGet();
 
-        return ResponseEntity.ok("Handled by " + hostname + " at " + timeStr);
+        System.out.println("👉 Request #" + currentCount + " received on " + hostname + " at " + timeStr);
+
+        return ResponseEntity.ok("Handled by " + hostname + " at " + timeStr + " (Call #" + currentCount + ")");
+    }
+
+    @GetMapping("/health")
+    public ResponseEntity<String> health() {
+        return ResponseEntity.ok("OK");
     }
 }

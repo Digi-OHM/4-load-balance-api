@@ -1,6 +1,6 @@
 @echo off
 REM =========================================
-REM Docker Compose Restart and Test URL Script
+REM Docker Compose Restart and Test URL Script (2 instances)
 REM =========================================
 
 REM Step 1: Stop and remove containers, networks, and volumes
@@ -30,10 +30,14 @@ for /f "tokens=2 delims=:" %%a in ('ipconfig ^| findstr /R /C:"IPv4 Address"') d
 )
 set HOST_IP=%HOST_IP: =%
 
-REM Step 5: Show test URL
-set HOST_PORT=8081
+REM Step 5: Show test URLs for both instances
 echo ================================
-echo Test URL: http://%HOST_IP%:%HOST_PORT%/api/process
+echo Test URLs for your services:
+echo ================================
+set HOST_PORT1=8081
+set HOST_PORT2=8082
+echo http://%HOST_IP%:%HOST_PORT1%/api/process
+echo http://%HOST_IP%:%HOST_PORT2%/api/process
 echo ================================
 
 echo Docker Compose restart and test URL generation completed!

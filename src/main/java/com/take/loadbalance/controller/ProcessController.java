@@ -13,12 +13,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api")  // Base path /api
+@RequestMapping("/api/process")  // Base path /api
 public class ProcessController {
 
     private final AtomicInteger callCount = new AtomicInteger(0);
 
-    @GetMapping("/process/{index}")
+    @GetMapping("/{index}")
     public ResponseEntity<String> process(@PathVariable Integer index) {
         String hostname;
         try {

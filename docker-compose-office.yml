@@ -1,7 +1,7 @@
 services:
   load-balance-api-1:
     restart: always
-    container_name: load-balance-api-app-1-${TAG}
+    container_name: load-balance-api-1
     image: load-balance-api:${TAG}
     build:
       context: .
@@ -20,7 +20,7 @@ services:
 
   load-balance-api-2:
     restart: always
-    container_name: load-balance-api-app-2-${TAG}
+    container_name: load-balance-api-2
     image: load-balance-api:${TAG}
     build:
       context: .

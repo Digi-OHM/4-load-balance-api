@@ -36,8 +36,9 @@ echo Test URLs for your services:
 echo ================================
 set HOST_PORT1=8081
 set HOST_PORT2=8082
-echo http://%HOST_IP%:%HOST_PORT1%/api/process
-echo http://%HOST_IP%:%HOST_PORT2%/api/process
+echo http://%HOST_IP%:%HOST_PORT1%/api/process/1
+echo http://%HOST_IP%:%HOST_PORT2%/api/process/2
+echo http://load-balance-dev.local:8080/api/process/3
 echo ================================
 
 echo Docker Compose restart and test URL generation completed!

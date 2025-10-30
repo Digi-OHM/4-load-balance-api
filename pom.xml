@@ -44,11 +44,11 @@
 			<version>3.5.3</version>
 		</dependency>
 
-		<!-- H2 Database -->
+		<!-- MySQL Database -->
 		<dependency>
-			<groupId>com.h2database</groupId>
-			<artifactId>h2</artifactId>
-			<version>2.2.222</version> <!-- latest stable -->
+			<groupId>mysql</groupId>
+			<artifactId>mysql-connector-java</artifactId>
+			<version>8.0.33</version>
 			<scope>runtime</scope>
 		</dependency>
 

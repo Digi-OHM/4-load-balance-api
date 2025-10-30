@@ -28,15 +28,15 @@ public class OnAppStart {
         System.out.println("----------------- Profile Active: " + ANSI_GREEN + profileActive + ANSI_RESET + " -----------------");
         System.out.println("\n\n");
 
-        LdapDTO user = new LdapDTO();
-        user.setUsername("dev");
-        user.setPassword("81dc9bdb52d04dc20036dbd8313ed055");
-        user.setEmail("dev@123");
-        user.setFirstName("dev 1");
-        user.setLastName("local");
-        user.setFullName("dev 1 local");
-        user.setCompany("takeIt");
-        msUserService.createUserByLdap(user);
+        // LdapDTO user = new LdapDTO();
+        // user.setUsername("dev");
+        // user.setPassword("81dc9bdb52d04dc20036dbd8313ed055");
+        // user.setEmail("dev@123");
+        // user.setFirstName("dev 1");
+        // user.setLastName("local");
+        // user.setFullName("dev 1 local");
+        // user.setCompany("takeIt");
+        // msUserService.createUserByLdap(user);
 
     }
 

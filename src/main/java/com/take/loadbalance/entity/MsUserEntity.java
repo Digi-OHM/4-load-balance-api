@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 @Entity
 @Setter
 @Getter
-@Table(name = "ms_user")
+@Table(name = "user")
 public class MsUserEntity {
 
     @Id
@@ -32,15 +32,6 @@ public class MsUserEntity {
 
     @Column(name = "last_name")
     private String lastName;
-
-    @Column(name = "position")
-    private String position;
-
-    @Column(name = "department")
-    private String department;
-
-    @Column(name = "role_permission")
-    private String rolePermission;
 
     @Column(name = "create_at")
     private LocalDateTime createAt = LocalDateTime.now();

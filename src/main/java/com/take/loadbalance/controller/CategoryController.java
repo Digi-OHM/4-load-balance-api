@@ -8,7 +8,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-@RequestMapping(path = "/category")
+@RequestMapping(path = "/api/category")
 @RestController
 @Slf4j
 @RequiredArgsConstructor

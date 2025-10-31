@@ -29,13 +29,6 @@ public class FilterSecurityConfig extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
             throws ServletException, IOException {
-
-        // if (request instanceof HttpServletRequest httpRequest) {
-        //     String origin = httpRequest.getHeader("Origin");
-        //     String method = httpRequest.getMethod();
-        //     String path = httpRequest.getRequestURI();
-        //     log.info("CORS request: origin={}, method={}, path={}", origin, method, path);
-        // }
         
         String jwt = parseJwt(request);
         if (jwt != null && jwtUtils.validateJwtToken(jwt)) {

@@ -57,8 +57,14 @@ public class LoginController {
                 .build());
     }
 
+    @Getter
+    public static class RefreshRequest {
+        private String refreshToken;
+    }
+
     @PostMapping("/refresh")
-    public ResponseEntity<JwtResponse> refreshToken(String refreshToken) {
+    public ResponseEntity<JwtResponse> refreshToken(@RequestBody RefreshRequest request) {
+        String refreshToken = request.getRefreshToken();
         if (refreshToken != null && jwtUtils.validateRefreshToken(refreshToken)) {
             String username = jwtUtils.extractRefreshSubject(refreshToken);
             MsUserEntity userEntity = msUserRepository.findByUsernameAndIsDelete(username, 0)
@@ -75,9 +81,4 @@ public class LoginController {
         }
     }
 
-    // @PostMapping("/logout")
-    public ResponseEntity<Void> logout() {
-        // ตอนนี้ไม่ต้องลบ cookie เพราะไม่ใช้ cookie
-        return ResponseEntity.ok().build();
-    }
 }

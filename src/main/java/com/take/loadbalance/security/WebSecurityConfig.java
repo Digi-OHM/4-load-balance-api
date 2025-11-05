@@ -64,7 +64,7 @@ public class WebSecurityConfig {
                                  HttpServletResponse response,
                                  AuthenticationException authException)
                     throws IOException {
-                log.warn("Unauthorized access: {}", authException.getMessage());
+                // log.warn("Unauthorized access: {}", authException.getMessage());
                 response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Error: Unauthorized");
             }
         };

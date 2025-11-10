@@ -10,7 +10,7 @@ ARG JAVA_VERSION=0.0.1-SNAPSHOT
 RUN mvn clean package -DskipTests -Dapp.version=${JAVA_VERSION}
 
 
-FROM openjdk:26-jdk-slim-bullseye
+FROM openjdk:26-ea-jdk-slim-bookworm
 ENV TZ=Asia/Bangkok
 WORKDIR /app
 

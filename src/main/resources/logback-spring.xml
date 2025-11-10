@@ -1,7 +1,14 @@
 <configuration>
 
     <!-- ปิด log ของ Spring DispatcherServlet -->
-    <logger name="org.springframework.web.servlet.DispatcherServlet" level="WARN"/>
+    <logger name="org.springframework.web.servlet.DispatcherServlet" level="ERROR"/>
+
+    <!-- ปิด warn ของ InitializeUserDetailsBeanManagerConfigurer -->
+    <logger name="org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer" level="ERROR"/>
+
+    <!-- ✅ ปิด warn จาก Spring Data PageImpl Serialization -->
+    <logger name="org.springframework.data.web.config.SpringDataJacksonConfiguration$PageModule$WarningLoggingModifier" level="ERROR"/>
+
 
     <property name="CONSOLE_LOG_PATTERN"
               value="%yellow([%d{yyyy-MM-dd' 'HH:mm:ss}]) %highlight(%-5level) %cyan(%logger{36}) : %msg%n"/>

@@ -45,12 +45,9 @@ public class FileMetadataController {
         String fileName = fileDTO.getFileName();
         String safeFileName = fileName.replaceAll("[\\\\/:*?\"<>|]", "_");
 
-        System.out.println("fileName: " + fileName);
-        System.out.println("safeFileName: " + safeFileName);
-
         return ResponseEntity.ok()
                 .header("Content-Disposition", "inline; filename=\"" + safeFileName + "\"")
-                .header("Access-Control-Expose-Headers", "Content-Disposition") // <-- เพิ่มบรรทัดนี้
+                .header("Access-Control-Expose-Headers", "Content-Disposition")
                 .header("Cache-Control", "no-cache, no-store, must-revalidate")
                 .header("Pragma", "no-cache")
                 .header("Expires", "0")

@@ -10,7 +10,7 @@
 	</parent>
 	<groupId>com.take</groupId>
 	<artifactId>load-balance-api</artifactId>
-	<version>0.0.3</version>
+	<version>1.0.0</version>
 	<name>load-balance-api</name>
 	<description>A load-balance-api system built with Spring Boot.</description>
 	<url/>

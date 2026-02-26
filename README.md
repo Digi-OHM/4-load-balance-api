@@ -43,10 +43,10 @@
 
 ```env
 TAG=0.1.0
-EXTERNAL_IP_1=http://172.17.48.32:8081
-EXTERNAL_IP_2=http://172.17.48.32:8082
+EXTERNAL_IP_1=http://172.17.48.16:8081
+EXTERNAL_IP_2=http://172.17.48.16:8082
 EXTERNAL_IP_3=http://load-balance-dev.local:8080
-MINIO_IP=http://172.17.48.32:9000
+MINIO_IP=http://172.17.48.16:9000
 
 # Profile สามารถเลือก: local, prod
 PROFILE_ACTIVE=local
